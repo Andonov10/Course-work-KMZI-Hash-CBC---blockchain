@@ -81,7 +81,7 @@ def pad(data):
 def cbc_encrypt(key, iv, data):
     data, prev, blocks = pad(data), iv, []
     for i in range(0, len(data), 16):
-        c = aes_block(key, xor(data[i:i + 16], prev))  # Ci = E_K(Pi XOR Ci-1)
+        c = aes_block(key, xor(data[i:i + 16], prev))
         blocks.append(c)
         prev = c
     return blocks
